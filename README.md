@@ -21,5 +21,16 @@ npm run preview   # prévisualiser le build
 
 ## Déploiement
 
-Le workflow `.github/workflows/deploy.yml` construit et publie le site sur GitHub Pages à chaque push sur `main`
-(activer Pages dans *Settings → Pages → Source : GitHub Actions*).
+Le site est publié sur GitHub Pages depuis la branche `gh-pages` (contenu de `dist/`).
+Pour publier une nouvelle version :
+
+```bash
+npm run build
+git worktree add /tmp/ghp -f HEAD && cd /tmp/ghp && git checkout --orphan gh-pages-tmp
+# copier dist/, commiter sur la branche gh-pages et pousser
+```
+
+Activer Pages une seule fois : *Settings → Pages → Source : Deploy from a branch → gh-pages*.
+
+Le workflow `.github/workflows/deploy.yml` (déclenchement manuel) permettra de revenir à un déploiement
+automatique une fois le blocage de facturation du compte GitHub réglé.

@@ -1,8 +1,9 @@
 name: Déployer sur GitHub Pages
 
+# Déclenchement manuel uniquement : nécessite un compte GitHub non bloqué
+# (Actions est indisponible tant que la facturation du compte n'est pas réglée).
+# En attendant, le site est publié via la branche gh-pages (voir README).
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 permissions:
