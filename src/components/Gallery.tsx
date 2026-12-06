@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Expand, X } from "lucide-react";
 import { gallery } from "../data";
 import { Reveal } from "./Reveal";
@@ -6,17 +6,28 @@ import { SectionTitle } from "./SectionTitle";
 
 export function Gallery() {
   const [current, setCurrent] = useState<number | null>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
+  const isOpen = current !== null;
 
   useEffect(() => {
-    if (current === null) return;
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setCurrent(null);
+    if (!isOpen) return;
+    const trigger = document.activeElement as HTMLElement | null;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setCurrent(null);
+      if (e.key === "Tab") {
+        e.preventDefault();
+        closeRef.current?.focus();
+      }
+    };
     document.body.style.overflow = "hidden";
+    closeRef.current?.focus();
     window.addEventListener("keydown", onKey);
     return () => {
       document.body.style.overflow = "";
       window.removeEventListener("keydown", onKey);
+      trigger?.focus();
     };
-  }, [current]);
+  }, [isOpen]);
 
   return (
     <section id="galerie" className="section bg-fond-alt">
@@ -50,7 +61,7 @@ export function Gallery() {
           className="fixed inset-0 z-[60] flex items-center justify-center bg-bleu-fonce/95 p-4 backdrop-blur"
           onClick={() => setCurrent(null)}
         >
-          <button type="button" aria-label="Fermer" className="absolute top-5 right-5 rounded-full bg-white/10 p-2 text-white hover:bg-white/20">
+          <button ref={closeRef} type="button" aria-label="Fermer" className="absolute top-5 right-5 rounded-full bg-white/10 p-2 text-white hover:bg-white/20">
             <X size={28} />
           </button>
           <img src={gallery[current].src} alt={gallery[current].alt} className="max-h-[90vh] max-w-full rounded-2xl shadow-2xl" />
