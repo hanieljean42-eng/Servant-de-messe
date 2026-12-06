@@ -69,7 +69,9 @@ export function Header() {
       </div>
 
       <nav
-        className={`overflow-hidden transition-[max-height] duration-300 lg:hidden ${open ? "max-h-[28rem]" : "max-h-0"}`}
+        className={`transition-[max-height,visibility] duration-300 lg:hidden ${
+          open ? "visible max-h-[calc(100svh-4.5rem)] overflow-y-auto" : "invisible max-h-0 overflow-hidden"
+        }`}
         aria-label="Navigation mobile"
       >
         <ul className="container-page flex flex-col gap-1 pb-5">
