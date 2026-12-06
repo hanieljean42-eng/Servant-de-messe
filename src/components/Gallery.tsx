@@ -25,7 +25,7 @@ export function Gallery() {
     return () => {
       document.body.style.overflow = "";
       window.removeEventListener("keydown", onKey);
-      triggerRef.current?.focus();
+      triggerRef.current?.focus({ preventScroll: true });
     };
   }, [isOpen]);
 
