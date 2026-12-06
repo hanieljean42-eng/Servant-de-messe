@@ -7,11 +7,11 @@ import { SectionTitle } from "./SectionTitle";
 export function Gallery() {
   const [current, setCurrent] = useState<number | null>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
+  const triggerRef = useRef<HTMLButtonElement | null>(null);
   const isOpen = current !== null;
 
   useEffect(() => {
     if (!isOpen) return;
-    const trigger = document.activeElement as HTMLElement | null;
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") setCurrent(null);
       if (e.key === "Tab") {
@@ -25,7 +25,7 @@ export function Gallery() {
     return () => {
       document.body.style.overflow = "";
       window.removeEventListener("keydown", onKey);
-      trigger?.focus();
+      triggerRef.current?.focus();
     };
   }, [isOpen]);
 
@@ -38,7 +38,10 @@ export function Gallery() {
             <Reveal key={photo.src}>
               <button
                 type="button"
-                onClick={() => setCurrent(i)}
+                onClick={(e) => {
+                  triggerRef.current = e.currentTarget;
+                  setCurrent(i);
+                }}
                 className="group relative block w-full overflow-hidden rounded-3xl shadow-2xl shadow-bleu/20"
               >
                 <img src={photo.src} alt={photo.alt} className="w-full transition duration-700 group-hover:scale-105" />
