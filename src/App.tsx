@@ -12,7 +12,7 @@ import { Mission } from "./components/Mission";
 
 export default function App() {
   useEffect(() => {
-    const id = decodeURIComponent(window.location.hash.slice(1));
+    const id = window.location.hash.slice(1);
     if (id) document.getElementById(id)?.scrollIntoView();
   }, []);
 
